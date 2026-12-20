@@ -488,44 +488,6 @@
             display: block;
         }
 
-        .intro-controls {
-            position: absolute;
-            right: max(14px, env(safe-area-inset-right));
-            top: max(14px, env(safe-area-inset-top));
-            z-index: 6;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        #intro-music {
-            width: 40px;
-            height: 40px;
-            padding: 0;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(8, 10, 20, 0.56);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #fff7e9;
-            font-size: 15px;
-            line-height: 1;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            transition: background 0.15s ease, transform 0.12s ease;
-        }
-
-        #intro-music:hover {
-            background: rgba(25, 30, 52, 0.72);
-        }
-
-        #intro-music.is-paper {
-            border-color: rgba(41, 49, 37, 0.22);
-            background: rgba(246, 238, 218, 0.86);
-            color: #293125;
-        }
-
         #intro-start-overlay {
             position: absolute;
             inset: 0;
@@ -890,9 +852,6 @@
     <!-- Opening Scene ("Little Blue, Little Yellow") -->
     <section id="intro-root" aria-label="Opening animation">
         <canvas id="intro-canvas"></canvas>
-        <div class="intro-controls">
-            <button id="intro-music" type="button" aria-label="Pause the sound">&#9834;</button>
-        </div>
         <div id="intro-start-overlay">
             <div class="env-stage">
                 <div class="env-aura" aria-hidden="true"></div>
@@ -1580,7 +1539,6 @@ Ode</span></div>
 
             const introRoot = document.getElementById("intro-root");
             const cv = document.getElementById("intro-canvas");
-            const musicBtn = document.getElementById("intro-music");
             const startOverlay = document.getElementById("intro-start-overlay");
             const startBtn = document.getElementById("introStartBtn");
             const themeColorMeta = document.getElementById("themeColorMeta");
@@ -1598,10 +1556,6 @@ Ode</span></div>
             let hiddenAt = null;
             let soundOn = !MUTE;
             let AUD = null;
-
-            if (mode === 2) {
-                if (musicBtn) musicBtn.classList.add("is-paper");
-            }
 
             async function createScene(canvas, lite = false) {
                 const ctx = canvas.getContext("2d");
@@ -2323,12 +2277,6 @@ Ode</span></div>
                 return AUD;
             }
 
-            function showMusicBtn() {
-                if (!musicBtn) return;
-                musicBtn.textContent = soundOn ? "❚❚" : "♪";
-                musicBtn.setAttribute("aria-label", soundOn ? "Pause the sound" : "Play the sound");
-            }
-
             function musicPlay() {
                 if (!soundOn || done || !armed || FREEZE !== null || document.hidden) return;
                 const a = ensureAudio();
@@ -2439,7 +2387,6 @@ Ode</span></div>
             }
 
             if (FREEZE !== null && startOverlay) startOverlay.classList.add("is-hidden");
-            showMusicBtn();
             ensureAudio();
 
             if (startOverlay) {
@@ -2450,16 +2397,6 @@ Ode</span></div>
                     e.stopPropagation();
                     startIntro();
                 });
-            }
-            if (musicBtn) {
-                musicBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    soundOn = !soundOn;
-                    showMusicBtn();
-                    if (soundOn) musicPlay();
-                    else musicStop();
-                });
-                if (FREEZE !== null || MUTE) musicBtn.style.display = "none";
             }
 
             const redrawOnResize = () => {
