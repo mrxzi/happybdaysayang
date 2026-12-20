@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta id="themeColorMeta" name="theme-color" content="#030309">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>From Ode, For Karin — XOXO Card</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,18 +20,29 @@
             box-sizing: border-box;
         }
 
+        :root {
+            color-scheme: dark;
+        }
+
         html,
         body {
             margin: 0;
             padding: 0;
             width: 100%;
             min-height: 100%;
-            background: radial-gradient(circle at top, #361b22 0%, #1d0e13 60%, #12090c 100%);
+            background-color: #3d0c14;
+            background-image: radial-gradient(circle at top, #3d0c14 0%, #1d0e13 60%, #12090c 100%);
             color: #fff;
             font-family: "Source Serif 4", "IBM Plex Serif", Georgia, serif;
             overflow-x: hidden;
             -webkit-text-size-adjust: 100%;
             overscroll-behavior-y: contain;
+        }
+
+        html.intro-active,
+        body.intro-active {
+            background-color: #030309;
+            background-image: none;
         }
 
         .xoxo-viewport {
@@ -1224,6 +1238,8 @@ Ode</span></div>
             const skipBtn = document.getElementById("intro-skip");
             const startOverlay = document.getElementById("intro-start-overlay");
             const startBtn = document.getElementById("introStartBtn");
+            const themeColorMeta = document.getElementById("themeColorMeta");
+            document.documentElement.classList.add("intro-active");
 
             if (!introRoot || !cv) return;
 
@@ -1998,7 +2014,9 @@ Ode</span></div>
                     try { AUD.currentTime = 0; } catch (e) { }
                 }
                 introRoot.classList.add("is-hidden");
+                document.documentElement.classList.remove("intro-active");
                 document.body.classList.remove("intro-active");
+                if (themeColorMeta) themeColorMeta.setAttribute("content", "#3d0c14");
                 if (typeof window.__xoxoRevealAll === "function") window.__xoxoRevealAll();
             }
 
