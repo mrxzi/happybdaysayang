@@ -498,42 +498,29 @@
             gap: 8px;
         }
 
-        #intro-music,
-        #intro-skip {
+        #intro-music {
+            width: 40px;
             height: 40px;
+            padding: 0;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.24);
             background: rgba(8, 10, 20, 0.56);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             color: #fff7e9;
-            cursor: pointer;
-            transition: background 0.15s ease, transform 0.12s ease;
-        }
-
-        #intro-music {
-            width: 40px;
-            padding: 0;
             font-size: 15px;
             line-height: 1;
             display: grid;
             place-items: center;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.12s ease;
         }
 
-        #intro-skip {
-            padding: 0 14px;
-            font-family: "Source Serif 4", Georgia, serif;
-            font-size: 13px;
-            letter-spacing: 0.02em;
-        }
-
-        #intro-music:hover,
-        #intro-skip:hover {
+        #intro-music:hover {
             background: rgba(25, 30, 52, 0.72);
         }
 
-        #intro-music.is-paper,
-        #intro-skip.is-paper {
+        #intro-music.is-paper {
             border-color: rgba(41, 49, 37, 0.22);
             background: rgba(246, 238, 218, 0.86);
             color: #293125;
@@ -905,7 +892,6 @@
         <canvas id="intro-canvas"></canvas>
         <div class="intro-controls">
             <button id="intro-music" type="button" aria-label="Pause the sound">&#9834;</button>
-            <button id="intro-skip" type="button" aria-label="Skip intro">Skip ›</button>
         </div>
         <div id="intro-start-overlay">
             <div class="env-stage">
@@ -1595,7 +1581,6 @@ Ode</span></div>
             const introRoot = document.getElementById("intro-root");
             const cv = document.getElementById("intro-canvas");
             const musicBtn = document.getElementById("intro-music");
-            const skipBtn = document.getElementById("intro-skip");
             const startOverlay = document.getElementById("intro-start-overlay");
             const startBtn = document.getElementById("introStartBtn");
             const themeColorMeta = document.getElementById("themeColorMeta");
@@ -1616,7 +1601,6 @@ Ode</span></div>
 
             if (mode === 2) {
                 if (musicBtn) musicBtn.classList.add("is-paper");
-                if (skipBtn) skipBtn.classList.add("is-paper");
             }
 
             async function createScene(canvas, lite = false) {
@@ -2476,12 +2460,6 @@ Ode</span></div>
                     else musicStop();
                 });
                 if (FREEZE !== null || MUTE) musicBtn.style.display = "none";
-            }
-            if (skipBtn) {
-                skipBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    finishIntro();
-                });
             }
 
             const redrawOnResize = () => {
