@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta id="themeColorMeta" name="theme-color" content="#030309">
+    <meta id="themeColorMeta" name="theme-color" content="#160509">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>From Ode, For Karin — XOXO Card</title>
@@ -41,7 +41,7 @@
 
         html.intro-active,
         body.intro-active {
-            background-color: #030309;
+            background-color: #160509;
             background-image: none;
         }
 
@@ -548,7 +548,8 @@
             align-items: center;
             justify-content: center;
             padding: max(56px, calc(env(safe-area-inset-top) + 32px)) 20px max(28px, calc(env(safe-area-inset-bottom) + 18px));
-            background: radial-gradient(circle at 50% 42%, rgba(92, 16, 28, 0.34) 0%, rgba(16, 5, 10, 0.82) 55%, rgba(3, 3, 9, 0.94) 100%);
+            background-color: #160509;
+            background-image: radial-gradient(circle at 50% 42%, #2e0912 0%, #160509 58%, #070306 100%);
             cursor: pointer;
             opacity: 1;
             transition: opacity 0.55s ease, transform 0.55s ease;
@@ -2376,6 +2377,8 @@ Ode</span></div>
                 introRoot.classList.add("is-hidden");
                 document.documentElement.classList.remove("intro-active");
                 document.body.classList.remove("intro-active");
+                document.documentElement.style.backgroundColor = "";
+                document.body.style.backgroundColor = "";
                 if (themeColorMeta) themeColorMeta.setAttribute("content", "#3d0c14");
                 if (typeof window.__xoxoRevealAll === "function") window.__xoxoRevealAll();
             }
@@ -2423,6 +2426,9 @@ Ode</span></div>
                     startOverlay.classList.add("is-opening");
                     setTimeout(() => {
                         if (done) return;
+                        if (themeColorMeta) themeColorMeta.setAttribute("content", "#030309");
+                        document.documentElement.style.backgroundColor = "#030309";
+                        document.body.style.backgroundColor = "#030309";
                         startOverlay.classList.add("is-fading");
                         armed = true;
                         t0 = performance.now();
