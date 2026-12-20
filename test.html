@@ -539,7 +539,7 @@
         .env-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 400 / 345;
+            aspect-ratio: 400 / 375;
             filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.62));
             transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -564,16 +564,16 @@
 
         .env-letter {
             position: absolute;
-            left: 9.5%;
-            right: 9.5%;
-            top: 10.5%;
-            bottom: 12%;
+            left: 10%;
+            right: 10%;
+            top: 13.5%;
+            bottom: 10%;
             z-index: 2;
-            background: linear-gradient(180deg, #fcf9f3 0%, #f5efe4 78%, #e8dfd2 100%);
-            border-radius: 4px 4px 2px 2px;
-            padding: 13px 15px 18px;
+            background: linear-gradient(180deg, #fcf9f3 0%, #f6f0e5 78%, #e9dfd1 100%);
+            border-radius: 5px 5px 2px 2px;
+            padding: 12px 14px 16px;
             color: #3b171d;
-            box-shadow: 0 4px 18px rgba(18, 4, 8, 0.34), inset 0 0 0 1px rgba(184, 140, 74, 0.24);
+            box-shadow: 0 4px 18px rgba(18, 4, 8, 0.34), inset 0 0 0 1px rgba(184, 140, 74, 0.25);
             overflow: hidden;
             transform: translateY(0px) scale(1);
             transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.95s ease;
@@ -582,10 +582,9 @@
         .env-letter::before {
             content: "";
             position: absolute;
-            inset: 6px;
-            border: 1px solid rgba(145, 32, 46, 0.22);
-            outline: 1px solid rgba(196, 152, 78, 0.28);
-            outline-offset: -4px;
+            inset: 7px;
+            border: 1px solid rgba(176, 130, 62, 0.36);
+            border-radius: 2px;
             pointer-events: none;
         }
 
@@ -606,15 +605,15 @@
         }
 
         .env-kop-crest {
-            width: 34px;
-            height: 22px;
-            margin: 0 auto 3px;
+            width: 30px;
+            height: 18px;
+            margin: 0 auto 2px;
             display: block;
         }
 
         .env-kop-kicker {
-            font-size: 7.5px;
-            letter-spacing: 0.24em;
+            font-size: 7px;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
             color: #9e6b2d;
             font-weight: 600;
@@ -624,9 +623,9 @@
         .env-kop-title {
             margin: 0;
             font-family: "Dancing Script", Georgia, serif;
-            font-size: clamp(20px, 5.4vw, 24px);
+            font-size: clamp(19px, 5.1vw, 23px);
             font-weight: 700;
-            line-height: 1.08;
+            line-height: 1.06;
             color: #7a111d;
         }
 
@@ -635,10 +634,9 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            margin: 5px auto 6px;
-            width: 78%;
+            margin: 4px auto 5px;
+            width: 70%;
             color: #b4833e;
-            font-size: 9px;
         }
 
         .env-kop-rule::before,
@@ -649,18 +647,33 @@
             background: linear-gradient(90deg, transparent, rgba(162, 114, 52, 0.65), transparent);
         }
 
+        .env-kop-rule svg {
+            width: 10px;
+            height: 10px;
+            display: block;
+            flex-shrink: 0;
+        }
+
         .env-kop-meta {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            gap: 4px;
-            padding: 4px 6px;
+            gap: 8px;
+            width: 86%;
+            margin: 0 auto;
+            padding: 3px 4px;
             border-top: 1px solid rgba(122, 17, 29, 0.14);
             border-bottom: 1px solid rgba(122, 17, 29, 0.14);
-            font-size: 8.5px;
-            letter-spacing: 0.06em;
+            font-size: 7.8px;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #5c272f;
+            white-space: nowrap;
+        }
+
+        .env-kop-meta .env-kop-dot {
+            color: #b4833e;
+            font-size: 8px;
         }
 
         .env-kop-meta strong {
@@ -669,9 +682,10 @@
         }
 
         .env-kop-preview {
-            margin: 8px 4px 0;
-            font-size: clamp(9.5px, 2.5vw, 10.8px);
-            line-height: 1.48;
+            margin: 7px auto 0;
+            max-width: 68%;
+            font-size: clamp(8.8px, 2.3vw, 10px);
+            line-height: 1.44;
             font-style: italic;
             color: #4f2c32;
         }
@@ -679,11 +693,11 @@
         .env-seal {
             position: absolute;
             left: 50%;
-            bottom: 24.5%;
+            bottom: 24%;
             transform: translate(-50%, 50%);
             z-index: 4;
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
             background: radial-gradient(circle at 32% 30%, #c62839 0%, #8f121e 62%, #590710 100%);
             border: 2px solid rgba(242, 206, 134, 0.72);
@@ -856,7 +870,7 @@
             <div class="env-stage">
                 <div class="env-aura" aria-hidden="true"></div>
                 <div class="env-wrap">
-                    <svg class="env-svg-back" viewBox="0 0 400 345" aria-hidden="true">
+                    <svg class="env-svg-back" viewBox="0 0 400 375" aria-hidden="true">
                         <defs>
                             <linearGradient id="envBackGrad" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#6e050b" />
@@ -865,7 +879,7 @@
                             </linearGradient>
                         </defs>
                         <path
-                            d="M12,135 Q12,92 52,110 L146,56 Q200,-6 254,56 L348,110 Q388,92 388,135 L388,325 Q388,337 376,337 L24,337 Q12,337 12,325 Z"
+                            d="M12,175 Q12,135 50,152 L152,66 Q200,2 248,66 L350,152 Q388,135 388,175 L388,353 Q388,365 376,365 L24,365 Q12,365 12,353 Z"
                             fill="url(#envBackGrad)" />
                     </svg>
 
@@ -879,14 +893,20 @@
                             </svg>
                             <p class="env-kop-kicker">✦ Seventeenth Chapter ✦</p>
                             <h2 class="env-kop-title">A Birthday Letter</h2>
-                            <div class="env-kop-rule">❦</div>
+                            <div class="env-kop-rule">
+                                <svg viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M8 1 L10 6 L15 8 L10 10 L8 15 L6 10 L1 8 L6 6 Z" fill="#b4833e" />
+                                </svg>
+                            </div>
                             <div class="env-kop-meta">
-                                <span>From: <strong>Ode</strong></span>
+                                <span>From <strong>Ode</strong></span>
+                                <span class="env-kop-dot">•</span>
                                 <span>17th Ed.</span>
-                                <span>For: <strong>Karin</strong></span>
+                                <span class="env-kop-dot">•</span>
+                                <span>For <strong>Karin</strong></span>
                             </div>
                             <p class="env-kop-preview">
-                                “Dearest Karin, today you step into seventeen — a chapter full of dreams, gentle days, and every beautiful wish waiting to shine…”
+                                “Dearest Karin, today you step into seventeen — a chapter full of dreams &amp; light…”
                             </p>
                             <p class="env-kop-preview" style="margin-top: 6px; font-weight: 600; color: #7a111d;">
                                 — With all my love, Ode
@@ -894,7 +914,7 @@
                         </div>
                     </div>
 
-                    <svg class="env-svg-front" viewBox="0 0 400 345" aria-hidden="true">
+                    <svg class="env-svg-front" viewBox="0 0 400 375" aria-hidden="true">
                         <defs>
                             <linearGradient id="envWingGrad" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#8b1b21" />
@@ -911,18 +931,18 @@
                         </defs>
                         <!-- Left & Right curved side folds -->
                         <path
-                            d="M12,135 Q12,98 48,118 Q76,134 108,186 L186,256 L24,337 Q12,337 12,325 Z"
+                            d="M12,175 Q12,138 48,158 Q76,174 112,226 L186,288 L24,365 Q12,365 12,353 Z"
                             fill="url(#envWingGrad)" filter="url(#envPocketShadow)" />
                         <path
-                            d="M388,135 Q388,98 352,118 Q324,134 292,186 L214,256 L376,337 Q388,337 388,325 Z"
+                            d="M388,175 Q388,138 352,158 Q324,174 288,226 L214,288 L376,365 Q388,365 388,353 Z"
                             fill="url(#envWingGrad)" filter="url(#envPocketShadow)" />
                         <!-- Bottom curved front pocket -->
                         <path
-                            d="M12,327 L148,236 Q200,214 252,236 L388,327 Q386,337 376,337 L24,337 Q14,337 12,327 Z"
+                            d="M12,355 L148,266 Q200,244 252,266 L388,355 Q386,365 376,365 L24,365 Q14,365 12,355 Z"
                             fill="url(#envPocketGrad)" filter="url(#envPocketShadow)" />
                         <!-- Crisp soft inner edge highlight -->
                         <path
-                            d="M16,325 L149,237 Q200,216 251,237 L384,325"
+                            d="M16,353 L149,267 Q200,246 251,267 L384,353"
                             fill="none" stroke="rgba(255,215,195,0.16)" stroke-width="1.2" />
                     </svg>
 
